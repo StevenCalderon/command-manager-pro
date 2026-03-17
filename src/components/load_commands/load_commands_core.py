@@ -5,15 +5,34 @@ import flet as ft
 
 CONFIG_PATH_FILE = "config_path.json"
 
+
+def get_config_path_file():
+    appdata_dir = os.getenv("APPDATA")
+    if appdata_dir:
+        base_dir = os.path.join(appdata_dir, "CommandManagerPro")
+    else:
+        base_dir = os.path.join(os.path.expanduser("~"), ".command-manager-pro")
+
+    os.makedirs(base_dir, exist_ok=True)
+    return os.path.join(base_dir, CONFIG_PATH_FILE)
+
 def save_config_path(filepath):
-    with open(CONFIG_PATH_FILE, "w") as f:
+    with open(get_config_path_file(), "w") as f:
         json.dump({"path": filepath}, f)
 
 def load_last_config_path():
+    config_path_file = get_config_path_file()
+
+    if os.path.exists(config_path_file):
+        with open(config_path_file, "r") as f:
+            data = json.load(f)
+            return data.get("path")
+
     if os.path.exists(CONFIG_PATH_FILE):
         with open(CONFIG_PATH_FILE, "r") as f:
             data = json.load(f)
             return data.get("path")
+
     return None
 
 def load_config(filepath):

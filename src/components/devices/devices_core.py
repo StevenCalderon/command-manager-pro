@@ -1,10 +1,28 @@
-from src.components.terminal.terminal_section_core import execute_command
 import flet as ft
 
 def get_devices():
-    command = "adb devices | grep -w 'device' | awk '{print $1}'"
-    result = execute_command(command)
-    devices = result.splitlines()
+    import subprocess
+
+    try:
+        result = subprocess.run(
+            ["adb", "devices"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except Exception:
+        return []
+
+    devices = []
+    for line in result.stdout.splitlines():
+        line = line.strip()
+        if not line or line.startswith("List of devices attached"):
+            continue
+
+        parts = line.split()
+        if len(parts) >= 2 and parts[1] == "device":
+            devices.append(parts[0])
+
     return devices
 
 

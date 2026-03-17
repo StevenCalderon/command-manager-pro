@@ -46,6 +46,40 @@ You can download the latest version of Command Manager Pro for your operating sy
    python src/main.py
    ```
 
+## Windows Build
+
+1. Open `cmd` in the project folder.
+2. Create and activate a virtual environment:
+   ```bat
+   py -m venv .venv
+   .venv\Scripts\activate
+   ```
+3. Install dependencies and PyInstaller:
+   ```bat
+   pip install -r requirements.txt
+   pip install pyinstaller
+   ```
+4. Build the app:
+   ```bat
+   pyinstaller main.spec
+   ```
+5. Open:
+   ```bat
+   dist\CommandManagerPro\
+   ```
+
+### Common Fixes
+
+- `adb` not found:
+  Add the folder containing `adb.exe` to Windows `Path`, then reopen `cmd` and run:
+  ```bat
+  adb version
+  ```
+- `py` not found:
+  Reinstall Python and enable `Add Python to PATH`.
+- Build fails after dependency install:
+  Delete `build/` and `dist/`, then run `pyinstaller main.spec` again.
+
 ## Contributing
 
 We welcome contributions! Feel free to fork the repository, create a feature branch, and submit a pull request. Please ensure your changes are well-documented and include necessary tests.
